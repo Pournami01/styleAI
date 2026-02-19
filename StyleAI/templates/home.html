@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Styling AI - Home</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0d0d0d;
+            color: #f5f0eb;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 60px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(13, 13, 13, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #e8b4b8;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: rgba(245, 240, 235, 0.7);
+            text-decoration: none;
+            margin-left: 32px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e8b4b8;
+        }
+
+        .nav-user {
+            font-size: 13px;
+            color: rgba(245, 240, 235, 0.4);
+            margin-left: 32px;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(232, 180, 184, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: 200px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(118, 75, 162, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid rgba(232, 180, 184, 0.4);
+            border-radius: 30px;
+            font-size: 12px;
+            color: #e8b4b8;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 6vw, 72px);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: #f5f0eb;
+        }
+
+        .hero h1 span {
+            color: #e8b4b8;
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 17px;
+            color: rgba(245, 240, 235, 0.6);
+            line-height: 1.7;
+            margin-bottom: 42px;
+            max-width: 480px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            padding: 16px 36px;
+            background: #e8b4b8;
+            color: #0d0d0d;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #d4969b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 180, 184, 0.3);
+        }
+
+        .btn-outline {
+            padding: 16px 36px;
+            background: transparent;
+            color: #f5f0eb;
+            border: 1px solid rgba(245, 240, 235, 0.3);
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-outline:hover {
+            border-color: #e8b4b8;
+            color: #e8b4b8;
+        }
+
+        /* FEATURES SECTION */
+        .section {
+            padding: 100px 60px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e8b4b8;
+            margin-bottom: 16px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 46px);
+            margin-bottom: 60px;
+            color: #0d0d0d;
+        }
+
+        .features-section {
+            background: #f8f4f0;
+            color: #0d0d0d;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 32px;
+            border-radius: 8px;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            cursor: default;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #0d0d0d;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: rgba(13, 13, 13, 0.55);
+            line-height: 1.6;
+        }
+
+        /* QUICK ACCESS */
+        .quick-section {
+            background: #0d0d0d;
+            padding: 80px 60px;
+        }
+
+        .quick-section .section-label {
+            color: #e8b4b8;
+        }
+
+        .quick-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 4vw, 46px);
+            color: #f5f0eb;
+            margin-bottom: 40px;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .quick-card {
+            padding: 28px 24px;
+            border: 1px solid rgba(245, 240, 235, 0.1);
+            border-radius: 8px;
+            text-decoration: none;
+            color: #f5f0eb;
+            transition: all 0.3s;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .quick-card:hover {
+            border-color: #e8b4b8;
+            background: rgba(232, 180, 184, 0.07);
+            transform: translateY(-4px);
+        }
+
+        .quick-card span {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .quick-card h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .quick-card p {
+            font-size: 13px;
+            color: rgba(245, 240, 235, 0.45);
+        }
+
+        /* FOOTER */
+        footer {
+            background: #080808;
+            padding: 30px 60px;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(245, 240, 235, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">✦ Styling AI</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">Try It</a>
+            <a href="{{ url_for('shopping') }}">Shop</a>
+            <a href="{{ url_for('professional') }}">Tips</a>
+            <a href="{{ url_for('review') }}">Reviews</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('logout') }}" style="color:#e8b4b8;">Logout</a>
+            <span class="nav-user">Hi, {{ user }}</span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">AI-Powered Fashion</div>
+            <h1>Your Personal<br><span>AI Fashion</span><br>Stylist</h1>
+            <p>Upload your photo and get hyper-personalized styling recommendations based on your unique skin tone,
+                gender, and lifestyle.</p>
+            <div class="hero-btns">
+                <a href="{{ url_for('analyze') }}" class="btn-primary">Get Styled Now</a>
+                <a href="{{ url_for('shopping') }}" class="btn-outline">Shop Looks</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section features-section">
+        <div class="section-label">What We Offer</div>
+        <h2>Why Choose Styling AI?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">📷</span>
+                <h3>Instant Analysis</h3>
+                <p>Upload your photo and get AI-powered skin tone detection with RGB values in seconds.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎨</span>
+                <h3>Color Matching</h3>
+                <p>Get recommendations perfectly matched to your skin tone and complexion type.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛍️</span>
+                <h3>Product Links</h3>
+                <p>Direct shopping links to purchase recommended items from top brands instantly.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⭐</span>
+                <h3>Professional Tips</h3>
+                <p>Learn hairstyle, accessories, and styling tips from our AI fashion expert chatbot.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💬</span>
+                <h3>Reviews & Feedback</h3>
+                <p>Read what other users say and share your own styling experience with the community.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🌟</span>
+                <h3>Gender-Aware</h3>
+                <p>Tailored outfit suggestions for both male and female fashion preferences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK ACCESS -->
+    <section class="quick-section">
+        <div class="section-label">Quick Access</div>
+        <h2>Explore All Features</h2>
+        <div class="quick-grid">
+            <a href="{{ url_for('analyze') }}" class="quick-card">
+                <span>✨</span>
+                <h4>Analyze Style</h4>
+                <p>Upload photo & get personalized recommendations</p>
+            </a>
+            <a href="{{ url_for('professional') }}" class="quick-card">
+                <span>💼</span>
+                <h4>Professional Guide</h4>
+                <p>Chat with AI styling advisor</p>
+            </a>
+            <a href="{{ url_for('shopping') }}" class="quick-card">
+                <span>🛍️</span>
+                <h4>Shop Your Style</h4>
+                <p>Browse curated fashion picks</p>
+            </a>
+            <a href="{{ url_for('review') }}" class="quick-card">
+                <span>💬</span>
+                <h4>Reviews</h4>
+                <p>Share & read styling experiences</p>
+            </a>
+            <a href="{{ url_for('about') }}" class="quick-card">
+                <span>ℹ️</span>
+                <h4>About Us</h4>
+                <p>Learn more about Styling AI</p>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 Styling AI · AI-Powered Fashion for Everyone
+    </footer>
+
+</body>
+
+</html>

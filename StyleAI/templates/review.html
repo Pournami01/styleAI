@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Reviews & Feedback - Styling AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(160deg, #1a0a2e 0%, #0d0d0d 100%);
+            min-height: 100vh;
+            color: #f5f0eb;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #e8b4b8;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: rgba(245, 240, 235, 0.7);
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e8b4b8;
+        }
+
+        .main {
+            padding: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 52px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e8b4b8;
+            margin-bottom: 12px;
+        }
+
+        .page-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: #f5f0eb;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            color: rgba(245, 240, 235, 0.45);
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* REVIEW FORM */
+        .form-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            padding: 36px;
+        }
+
+        .form-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #e8b4b8;
+            margin-bottom: 28px;
+        }
+
+        .success-msg {
+            background: rgba(46, 213, 115, 0.12);
+            border: 1px solid rgba(46, 213, 115, 0.3);
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-size: 14px;
+            color: #2ed573;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(245, 240, 235, 0.45);
+            margin-bottom: 8px;
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            color: #f5f0eb;
+            font-size: 14px;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: rgba(232, 180, 184, 0.5);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: rgba(245, 240, 235, 0.25);
+        }
+
+        .form-select option {
+            background: #1a0a2e;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.6;
+        }
+
+        /* STAR RATING */
+        .star-rating {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 4px;
+        }
+
+        .star-rating input {
+            display: none;
+        }
+
+        .star-rating label {
+            font-size: 28px;
+            cursor: pointer;
+            color: rgba(245, 240, 235, 0.2);
+            transition: color 0.2s;
+        }
+
+        .star-rating input:checked~label,
+        .star-rating label:hover,
+        .star-rating label:hover~label {
+            color: #ffd700;
+        }
+
+        .star-rating {
+            flex-direction: row-reverse;
+        }
+
+        .star-rating label:hover,
+        .star-rating label:hover~label {
+            color: #ffd700;
+        }
+
+        .star-rating input:checked~label {
+            color: #ffd700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #e8b4b8, #c97d83);
+            color: #0d0d0d;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(232, 180, 184, 0.3);
+        }
+
+        /* REVIEWS LIST */
+        .reviews-panel h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: #f5f0eb;
+            margin-bottom: 24px;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 48px 24px;
+            color: rgba(245, 240, 235, 0.3);
+            font-size: 15px;
+        }
+
+        .no-reviews .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 22px 24px;
+            margin-bottom: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: rgba(232, 180, 184, 0.3);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .reviewer-avatar {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, #e8b4b8, #c97d83);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0d0d0d;
+            flex-shrink: 0;
+        }
+
+        .reviewer-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #f5f0eb;
+        }
+
+        .reviewer-category {
+            font-size: 12px;
+            color: rgba(245, 240, 235, 0.35);
+        }
+
+        .review-stars {
+            color: #ffd700;
+            font-size: 14px;
+            letter-spacing: 2px;
+        }
+
+        .review-comment {
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.65);
+            line-height: 1.6;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* STATS */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .stat-box {
+            background: rgba(232, 180, 184, 0.08);
+            border: 1px solid rgba(232, 180, 184, 0.15);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #e8b4b8;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(245, 240, 235, 0.4);
+            margin-top: 4px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(245, 240, 235, 0.35);
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 40px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #e8b4b8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">✦ Styling AI</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">Try It</a>
+            <a href="{{ url_for('shopping') }}">Shop</a>
+            <a href="{{ url_for('professional') }}">Tips</a>
+            <a href="{{ url_for('review') }}">Reviews</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+    </nav>
+
+    <div class="main">
+        <div class="page-header">
+            <div class="section-label">Community</div>
+            <h1>💬 Reviews & Feedback</h1>
+            <p>Share your Styling AI experience and read what others say.</p>
+        </div>
+
+        <div class="layout">
+            <!-- FORM -->
+            <div class="form-card">
+                <h3>Leave Your Review</h3>
+
+                {% if success %}
+                <div class="success-msg">
+                    ✅ Thank you! Your review has been submitted successfully.
+                </div>
+                {% endif %}
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label>Your Rating</label>
+                        <div class="star-rating" id="starRating">
+                            <input type="radio" name="rating" id="s5" value="5" required>
+                            <label for="s5">★</label>
+                            <input type="radio" name="rating" id="s4" value="4">
+                            <label for="s4">★</label>
+                            <input type="radio" name="rating" id="s3" value="3">
+                            <label for="s3">★</label>
+                            <input type="radio" name="rating" id="s2" value="2">
+                            <label for="s2">★</label>
+                            <input type="radio" name="rating" id="s1" value="1">
+                            <label for="s1">★</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category" class="form-select" required>
+                            <option value="">Select a category</option>
+                            <option value="Skin Tone Analysis">Skin Tone Analysis</option>
+                            <option value="Style Recommendations">Style Recommendations</option>
+                            <option value="Shopping Experience">Shopping Experience</option>
+                            <option value="Chatbot">AI Chatbot</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Your Comment</label>
+                        <textarea name="comment" class="form-textarea"
+                            placeholder="Share your experience with Styling AI..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">✦ Submit Review</button>
+                </form>
+            </div>
+
+            <!-- REVIEWS LIST -->
+            <div class="reviews-panel">
+                <h3>What Users Say</h3>
+
+                {% if reviews %}
+                <div class="stats-bar">
+                    <div class="stat-box">
+                        <div class="stat-number">{{ reviews|length }}</div>
+                        <div class="stat-label">Total Reviews</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">
+                            {% set total = namespace(sum=0) %}
+                            {% for r in reviews %}{% set total.sum = total.sum + r.rating|int %}{% endfor %}
+                            {{ (total.sum / reviews|length)|round(1) }}
+                        </div>
+                        <div class="stat-label">Avg Rating</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">⭐</div>
+                        <div class="stat-label">Community</div>
+                    </div>
+                </div>
+
+                {% for review in reviews|reverse %}
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <div class="reviewer-avatar">{{ review.username[0]|upper }}</div>
+                            <div>
+                                <div class="reviewer-name">{{ review.username }}</div>
+                                <div class="reviewer-category">{{ review.category }}</div>
+                            </div>
+                        </div>
+                        <div class="review-stars">
+                            {% for i in range(review.rating|int) %}★{% endfor %}
+                        </div>
+                    </div>
+                    <p class="review-comment">{{ review.comment }}</p>
+                </div>
+                {% endfor %}
+
+                {% else %}
+                <div class="no-reviews">
+                    <div class="icon">💬</div>
+                    <p>No reviews yet.<br>Be the first to share your experience!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+    </div>
+
+</body>
+
+</html>

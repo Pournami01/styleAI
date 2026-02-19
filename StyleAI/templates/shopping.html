@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Shop Your Style - Styling AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f4f0;
+            min-height: 100vh;
+            color: #0d0d0d;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: #0d0d0d;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #e8b4b8;
+            text-decoration: none;
+        }
+
+        .nav-links a {
+            color: rgba(245, 240, 235, 0.7);
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #e8b4b8;
+        }
+
+        /* HERO BANNER */
+        .shop-hero {
+            background: linear-gradient(135deg, #0d0d0d 0%, #2d1b3d 100%);
+            padding: 70px 60px;
+            color: #f5f0eb;
+        }
+
+        .shop-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            margin-bottom: 12px;
+        }
+
+        .shop-hero h1 span {
+            color: #e8b4b8;
+            font-style: italic;
+        }
+
+        .shop-hero p {
+            font-size: 16px;
+            color: rgba(245, 240, 235, 0.5);
+            max-width: 500px;
+        }
+
+        /* FILTER BAR */
+        .filter-bar {
+            padding: 24px 60px;
+            background: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-label {
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.4);
+            margin-right: 6px;
+        }
+
+        .filter-btn {
+            padding: 7px 18px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 20px;
+            font-size: 13px;
+            font-family: 'DM Sans', sans-serif;
+            cursor: pointer;
+            background: none;
+            color: #0d0d0d;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #0d0d0d;
+            color: white;
+            border-color: #0d0d0d;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            padding: 50px 60px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #e8b4b8;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 32px;
+            color: #0d0d0d;
+        }
+
+        /* SHOP GRID */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .shop-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+        }
+
+        .shop-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image {
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 56px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image.shirt {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+        }
+
+        .card-image.pants {
+            background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+        }
+
+        .card-image.shoes {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+        }
+
+        .card-image.jacket {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+        }
+
+        .card-image.dress {
+            background: linear-gradient(135deg, #fce4ec, #f8bbd9);
+        }
+
+        .card-image.accessory {
+            background: linear-gradient(135deg, #fffde7, #fff9c4);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-hot {
+            background: #ff4757;
+            color: white;
+        }
+
+        .badge-new {
+            background: #2ed573;
+            color: white;
+        }
+
+        .badge-sale {
+            background: #ffa502;
+            color: white;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-category {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(0, 0, 0, 0.35);
+            margin-bottom: 6px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: #0d0d0d;
+        }
+
+        .card-desc {
+            font-size: 13px;
+            color: rgba(0, 0, 0, 0.5);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-price {
+            font-size: 16px;
+            font-weight: 600;
+            color: #0d0d0d;
+        }
+
+        .shop-btn {
+            padding: 8px 20px;
+            background: #0d0d0d;
+            color: white;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .shop-btn:hover {
+            background: #e8b4b8;
+            color: #0d0d0d;
+        }
+
+        /* BRANDS */
+        .brands-section {
+            margin-top: 64px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .brands-grid {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-chip {
+            padding: 10px 22px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #0d0d0d;
+            text-decoration: none;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .brand-chip:hover {
+            background: #0d0d0d;
+            color: white;
+            border-color: #0d0d0d;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: rgba(0, 0, 0, 0.4);
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 48px;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: #0d0d0d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="logo">✦ Styling AI</a>
+        <div class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('analyze') }}">Try It</a>
+            <a href="{{ url_for('shopping') }}">Shop</a>
+            <a href="{{ url_for('professional') }}">Tips</a>
+            <a href="{{ url_for('review') }}">Reviews</a>
+            <a href="{{ url_for('about') }}">About</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <div class="shop-hero">
+        <h1>Shop Your <span>Style</span></h1>
+        <p>Curated fashion picks across all categories — browse and buy from top brands.</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filter-bar">
+        <span class="filter-label">Filter:</span>
+        <button class="filter-btn active" onclick="filterItems('all', this)">All</button>
+        <button class="filter-btn" onclick="filterItems('shirt', this)">Shirts</button>
+        <button class="filter-btn" onclick="filterItems('pants', this)">Pants</button>
+        <button class="filter-btn" onclick="filterItems('dress', this)">Dresses</button>
+        <button class="filter-btn" onclick="filterItems('shoes', this)">Footwear</button>
+        <button class="filter-btn" onclick="filterItems('jacket', this)">Jackets</button>
+        <button class="filter-btn" onclick="filterItems('accessory', this)">Accessories</button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="section-label">Curated Collection</div>
+        <h2 class="section-title">Trending Now</h2>
+
+        <div class="shop-grid" id="shopGrid">
+            {% for item in items %}
+            <div class="shop-card" data-category="shirt">
+                <div class="card-image shirt">
+                    🛍️
+                    <span class="card-badge badge-hot">HOT</span>
+                </div>
+                <div class="card-body">
+                    <div class="card-category">Fashion</div>
+                    <h3 class="card-title">{{ item.name }}</h3>
+                    <p class="card-desc">Premium quality, curated for your skin tone profile.</p>
+                    <div class="card-footer">
+                        <span class="card-price">Amazon</span>
+                        <a href="{{ item.link }}" target="_blank" class="shop-btn">Shop Now ↗</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- BRANDS -->
+        <div class="brands-section">
+            <div class="section-label">Shop by Brand</div>
+            <h2 class="section-title">Top Brands</h2>
+            <div class="brands-grid">
+                <a href="https://www.amazon.in/s?k=allen+solly" target="_blank" class="brand-chip">Allen Solly</a>
+                <a href="https://www.amazon.in/s?k=van+heusen" target="_blank" class="brand-chip">Van Heusen</a>
+                <a href="https://www.amazon.in/s?k=peter+england" target="_blank" class="brand-chip">Peter England</a>
+                <a href="https://www.amazon.in/s?k=manyavar" target="_blank" class="brand-chip">Manyavar</a>
+                <a href="https://www.amazon.in/s?k=w+for+women" target="_blank" class="brand-chip">W for Women</a>
+                <a href="https://www.amazon.in/s?k=fabindia" target="_blank" class="brand-chip">FabIndia</a>
+                <a href="https://www.amazon.in/s?k=biba+fashion" target="_blank" class="brand-chip">BIBA</a>
+                <a href="https://www.amazon.in/s?k=levi%27s" target="_blank" class="brand-chip">Levi's</a>
+                <a href="https://www.amazon.in/s?k=calvin+klein" target="_blank" class="brand-chip">Calvin Klein</a>
+                <a href="https://www.amazon.in/s?k=h%26m+india" target="_blank" class="brand-chip">H&M</a>
+            </div>
+        </div>
+
+        <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+    </div>
+
+    <script>
+        function filterItems(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>

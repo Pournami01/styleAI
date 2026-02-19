@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>StyleAI - Fashion Advisor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e3f2fd, #fce4ec);
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
+            width: 450px;
+            text-align: center;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        .result {
+            margin-top: 20px;
+            background: #f3f4f7;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        img {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .loader {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 4px solid #ddd;
+            border-top: 4px solid #6a11cb;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: auto;
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        ✨ StyleAI - Smart Fashion Advisor
+    </div>
+
+    <div class="container">
+        <div class="card">
+
+            <h2>Upload Your Image</h2>
+
+            <form method="POST" enctype="multipart/form-data" onsubmit="showLoader()">
+                <input type="file" name="image" required>
+
+                <select name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+
+                <button type="submit">Analyze</button>
+            </form>
+
+            <div class="loader" id="loader">
+                <div class="spinner"></div>
+                <p>Analyzing your style...</p>
+            </div>
+
+            {% if skin_tone %}
+            <div class="result">
+                <h3>Skin Tone: {{ skin_tone }}</h3>
+                <p><strong>RGB:</strong> {{ rgb }}</p>
+
+                <h4>Recommended Styles:</h4>
+                <ul>
+                    {% for style, suggestion in recommendations.items() %}
+                    <li><strong>{{ style }}:</strong> {{ suggestion }}</li>
+                    {% endfor %}
+                </ul>
+
+                <img src="{{ image_path }}">
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <script>
+        function showLoader() {
+            document.getElementById("loader").style.display = "block";
+        }
+    </script>
+
+</body>
+
+</html>

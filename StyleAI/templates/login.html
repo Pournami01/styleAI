@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Login - Styling AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 50%, #2d1b3d 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f5f0eb;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* LEFT PANEL */
+        .left-panel {
+            background: linear-gradient(160deg, #e8b4b8 0%, #c97d83 50%, #9b4d52 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            color: #0d0d0d;
+        }
+
+        .left-panel .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 32px;
+            font-weight: 700;
+        }
+
+        .left-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            color: #0d0d0d;
+        }
+
+        .left-panel p {
+            font-size: 16px;
+            color: rgba(13, 13, 13, 0.6);
+            line-height: 1.7;
+            max-width: 380px;
+        }
+
+        .features-mini {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .mini-feat {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: rgba(13, 13, 13, 0.75);
+        }
+
+        .mini-feat span {
+            font-size: 20px;
+        }
+
+        /* RIGHT PANEL */
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #f5f0eb;
+            margin-bottom: 6px;
+        }
+
+        .card .subtitle {
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.4);
+            margin-bottom: 36px;
+        }
+
+        .error-msg {
+            background: rgba(255, 71, 87, 0.12);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #ff4757;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(245, 240, 235, 0.4);
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            color: #f5f0eb;
+            font-size: 15px;
+            font-family: 'DM Sans', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus {
+            border-color: rgba(232, 180, 184, 0.6);
+        }
+
+        .form-input::placeholder {
+            color: rgba(245, 240, 235, 0.2);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #e8b4b8, #c97d83);
+            color: #0d0d0d;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(232, 180, 184, 0.3);
+        }
+
+        .divider {
+            text-align: center;
+            font-size: 13px;
+            color: rgba(245, 240, 235, 0.25);
+            margin: 24px 0;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 40%;
+            height: 1px;
+            background: rgba(245, 240, 235, 0.1);
+        }
+
+        .divider::before {
+            left: 0;
+        }
+
+        .divider::after {
+            right: 0;
+        }
+
+        .register-link {
+            text-align: center;
+            font-size: 14px;
+            color: rgba(245, 240, 235, 0.45);
+        }
+
+        .register-link a {
+            color: #e8b4b8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- LEFT PANEL -->
+        <div class="left-panel">
+            <div class="brand">✦ Styling AI</div>
+            <h2>Your AI Fashion Stylist Awaits</h2>
+            <p>Personalized style recommendations based on your unique skin tone and preferences.</p>
+            <div class="features-mini">
+                <div class="mini-feat"><span>📷</span> Instant skin tone analysis</div>
+                <div class="mini-feat"><span>🎨</span> Personalized color matching</div>
+                <div class="mini-feat"><span>🛍️</span> Direct shopping links</div>
+                <div class="mini-feat"><span>💬</span> AI styling chatbot</div>
+            </div>
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="right-panel">
+            <div class="card">
+                <h3>Welcome Back</h3>
+                <p class="subtitle">Sign in to access your style profile</p>
+
+                {% if error %}
+                <div class="error-msg">{{ error }}</div>
+                {% endif %}
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" name="username" class="form-input" placeholder="Enter your username"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" name="password" class="form-input" placeholder="Enter your password"
+                            required>
+                    </div>
+                    <button type="submit" class="login-btn">Sign In ✦</button>
+                </form>
+
+                <div class="divider">or</div>
+                <p class="register-link">Don't have an account? <a href="{{ url_for('register') }}">Create one</a></p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
